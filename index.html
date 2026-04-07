@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平面设计师 | 个人主页</title>
+    <style>
+/* 马卡龙配色方案 */
+:root {
+    /* 主色调 */
+    --primary-light: #FFD6E7; /* 淡粉色 */
+    --primary: #FFB6C1; /* 浅粉红 */
+    --primary-dark: #FF8BA0; /* 稍深的粉色 */
+    /* 辅助色 */
+    --secondary-light: #C5E6D6; /* 薄荷绿 */
+    --secondary: #A8D5BA; /* 浅薄荷绿 */
+    --secondary-dark: #8BC4A8; /* 稍深的薄荷绿 */
+    /* 中性色 */
+    --white: #FFFFFF;
+    --light-gray: #F8F9FA;
+    --gray: #E9ECEF;
+    --dark-gray: #6C757D;
+    --black: #212529;
+    /* 强调色 */
+    --accent-yellow: #FFF9C4; /* 淡黄色 */
+    --accent-blue: #B3E5FC; /* 淡蓝色 */
+    --accent-lavender: #E1BEE7; /* 淡紫色 */
+    /* 字体 */
+    --font-heading: 'Quicksand', 'Noto Sans SC', sans-serif;
+    --font-body: 'Noto Sans SC', sans-serif;
+    /* 阴影 */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.1);
+    /* 圆角 */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    /* 间距 */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 3rem;
+    --space-xl: 5rem;
+}
+/* 基础重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--black);
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+/* 排版 */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: var(--space-sm);
+}
+h1 {
+    font-size: 3rem;
+}
+h2 {
+    font-size: 2.5rem;
+}
+h3 {
+    font-size: 1.5rem;
+}
+p {
+    margin-bottom: var(--space-sm);
+}
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+ul {
+    list-style: none;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: var(--space-sm);
+    color: var(--primary-dark);
+    position: relative;
+    padding-bottom: var(--space-sm);
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary-light), var(--secondary-light));
+    border-radius: 3px;
+}
+.section-subtitle {
+    text-align: center;
+    color: var(--dark-gray);
+    max-width: 700px;
+    margin: 0 auto var(--space-lg);
+    font-size: 1.1rem;
+}
+/* 按钮 */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+/* 头部导航 */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 0;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+}
+.nav-links {
+    display: flex;
+    gap: var(--space-lg);
+}
+.nav-links a {
+    font-weight: 500;
+    position: relative;
+}
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+.nav-links a:hover {
+    color: var(--primary);
+}
+.nav-links a:hover::after {
+    width: 100%;
+}
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    cursor: pointer;
+}
+/* 英雄区域 */
+.hero {
+    padding: var(--space-xl) 0;
+    margin-top: 80px;
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-blue) 100%);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    overflow: hidden;
+}
+.hero .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+}
+.hero-content {
+    flex: 1;
+}
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: var(--space-sm);
+    color: var(--black);
+}
+.highlight {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--dark-gray);
+    margin-bottom: var(--space-md);
+}
+.hero-description {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin-bottom: var(--space-lg);
+}
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.image-placeholder {
+    width: 100%;
+    height: 300px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-lg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 5rem;
+    color: var(--primary-dark);
+    box-shadow: var(--shadow-lg);
+}
+/* 关于我 */
+.about {
+    padding: var(--space-xl) 0;
+    background-color: var(--light-gray);
+}
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+}
+.about-text {
+    flex: 1;
+}
+.about-image {
+    flex: 1;
+}
+.skills {
+    margin-top: var(--space-lg);
+}
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+.skill-list li {
+    background-color: var(--secondary-light);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    color: var(--black);
+}
+/* 作品展示 */
+.portfolio {
+    padding: var(--space-xl) 0;
+    background-color: var(--white);
+}
+.portfolio-filter {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+}
+.filter-btn {
+    padding: 10px 20px;
+    background-color: var(--light-gray);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.filter-btn:hover, .filter-btn.active {
+    background-color: var(--primary);
+    color: var(--white);
+}
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: var(--space-lg);
+}
+.portfolio-item {
+    background-color: var(--light-gray);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.portfolio-item:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+.portfolio-img {
+    height: 250px;
+    overflow: hidden;
+}
+.portfolio-img .image-placeholder {
+    height: 100%;
+    width: 100%;
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--accent-yellow), var(--accent-lavender));
+}
+.portfolio-info {
+    padding: var(--space-md);
+}
+.portfolio-info h3 {
+    color: var(--primary-dark);
+    margin-bottom: var(--space-xs);
+}
+/* 联系我 */
+.contact {
+    padding: var(--space-xl) 0;
+    background-color: var(--light-gray);
+}
+.contact-content {
+    display: flex;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
+}
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+}
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+}
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md);
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+.contact-item i {
+    font-size: 1.5rem;
+    color: var(--primary);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-light);
+    border-radius: 50%;
+}
+.contact-item h3 {
+    margin-bottom: 5px;
+    color: var(--primary-dark);
+}
+.social-links {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background-color: var(--white);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+.social-link:hover {
+    background-color: var(--primary);
+    color: var(--white);
+    transform: translateY(-5px);
+}
+.form-group {
+    margin-bottom: var(--space-md);
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--gray);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+/* 页脚 */
+.footer {
+    padding: var(--space-lg) 0;
+    background-color: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+}
+.footer p {
+    margin-bottom: var(--space-xs);
+}
+/* 响应式设计 */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    h2 {
+        font-size: 2rem;
+    }
+    .hero .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-title {
+        font-size: 3rem;
+    }
+    .about-content {
+        flex-direction: column;
+    }
+    .contact-content {
+        flex-direction: column;
+    }
+}
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        flex-direction: column;
+        padding: var(--space-md);
+        box-shadow: var(--shadow-md);
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .portfolio-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+}
+@media (max-width: 480px) {
+    .container {
+        padding: 0 var(--space-sm);
+    }
+    .hero {
+        padding: var(--space-lg) 0;
+    }
+    .hero-title {
+        font-size: 2rem;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .portfolio-filter {
+        flex-direction: column;
+        align-items: center;
+    }
+    .filter-btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+/* 超小屏幕优化 */
+@media (max-width: 360px) {
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    .section-title {
+        font-size: 1.6rem;
+    }
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+    .image-placeholder {
+        font-size: 3rem;
+        height: 200px;
+    }
+    .contact-item {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--space-sm);
+    }
+    .social-links {
+        justify-content: center;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">设计 · 生活</a>
+                <ul class="nav-links">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#about">关于我</a></li>
+                    <li><a href="#portfolio">作品展示</a></li>
+                    <li><a href="#contact">联系我</a></li>
+                </ul>
+                <button class="menu-toggle" aria-label="菜单">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    <!-- 首页/英雄区域 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">你好，我是<span class="highlight">设计师</span></h1>
+                <p class="hero-subtitle">用视觉语言讲述故事，用色彩传递情感</p>
+                <p class="hero-description">一名热爱平面设计的业余设计师，专注于品牌视觉、插画与版式设计。我相信好的设计能让世界更美好。</p>
+                <a href="#portfolio" class="btn btn-primary">查看我的作品</a>
+            </div>
+            <div class="hero-image">
+                <div class="image-placeholder">
+                    <i class="fas fa-palette"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 关于我 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>我是一名业余平面设计师，拥有超过3年的设计经验。白天是一名UI设计师，晚上则沉浸在各种创意项目中。</p>
+                    <p>我的设计风格偏向简约、清新，喜欢运用柔和的色彩和细腻的排版。擅长品牌视觉设计、海报设计、社交媒体图形和插画创作。</p>
+                    <p>除了设计工作，我也喜欢摄影、旅行和阅读设计相关书籍，这些爱好不断为我的设计带来新的灵感。</p>
+                    <div class="skills">
+                        <h3>设计技能</h3>
+                        <ul class="skill-list">
+                            <li>品牌视觉设计</li>
+                            <li>海报与版式设计</li>
+                            <li>插画创作</li>
+                            <li>社交媒体图形</li>
+                            <li>UI/UX设计基础</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 作品展示 -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">作品展示</h2>
+            <p class="section-subtitle">以下是我近期的设计作品，涵盖品牌视觉、海报设计和插画等不同领域</p>
+            <div class="portfolio-filter">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="branding">品牌设计</button>
+                <button class="filter-btn" data-filter="poster">海报设计</button>
+                <button class="filter-btn" data-filter="illustration">插画</button>
+                <button class="filter-btn" data-filter="social">社交媒体</button>
+            </div>
+            <div class="portfolio-grid">
+                <!-- 作品1 -->
+                <div class="portfolio-item" data-category="branding">
+                    <div class="portfolio-img">
+                        <div class="image-placeholder">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>自然有机品牌设计</h3>
+                        <p>为一家有机护肤品品牌设计的完整视觉系统，包括Logo、包装和宣传物料。</p>
+                    </div>
+                </div>
+                <!-- 作品2 -->
+                <div class="portfolio-item" data-category="poster">
+                    <div class="portfolio-img">
+                        <div class="image-placeholder">
+                            <i class="fas fa-music"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>音乐节海报设计</h3>
+                        <p>夏季音乐节系列海报，运用渐变色彩和动态排版营造节日氛围。</p>
+                    </div>
+                </div>
+                <!-- 作品3 -->
+                <div class="portfolio-item" data-category="illustration">
+                    <div class="portfolio-img">
+                        <div class="image-placeholder">
+                            <i class="fas fa-feather-alt"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>鸟类插画系列</h3>
+                        <p>一组以本地鸟类为主题的插画，采用柔和的水彩风格和细致的线条。</p>
+                    </div>
+                </div>
+                <!-- 作品4 -->
+                <div class="portfolio-item" data-category="social">
+                    <div class="portfolio-img">
+                        <div class="image-placeholder">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>咖啡店社交媒体内容</h3>
+                        <p>为一家独立咖啡店设计的月度社交媒体视觉内容，包括帖子、故事和横幅。</p>
+                    </div>
+                </div>
+                <!-- 作品5 -->
+                <div class="portfolio-item" data-category="branding">
+                    <div class="portfolio-img">
+                        <div class="image-placeholder">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>独立书店品牌重塑</h3>
+                        <p>帮助一家传统独立书店进行品牌更新，设计新的Logo和店内视觉系统。</p>
+                    </div>
+                </div>
+                <!-- 作品6 -->
+                <div class="portfolio-item" data-category="poster">
+                    <div class="portfolio-img">
+                        <div class="image-placeholder">
+                            <i class="fas fa-theater-masks"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>话剧宣传海报</h3>
+                        <p>为一部经典话剧设计的宣传海报，运用戏剧性构图和对比色。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 联系我 -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">联系我</h2>
+            <p class="section-subtitle">如果你有设计项目需要合作，或者只是想聊聊设计，欢迎联系我</p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>电子邮箱</h3>
+                            <p>designer@example.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>联系电话</h3>
+                            <p>+86 138 0000 0000</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>所在城市</h3>
+                            <p>中国 · 上海</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="电子邮箱" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="主题" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="留言内容" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">发送消息</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 平面设计师个人主页. 保留所有权利.</p>
+            <p>简约 · 创意 · 设计</p>
+        </div>
+    </footer>
+
+<script>
+// DOM 加载完成后执行
+document.addEventListener('DOMContentLoaded', function() {
+    // 导航菜单切换
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            // 切换图标
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        // 点击链接后关闭菜单（移动端）
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+    }
+    // 作品筛选功能
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    if (filterButtons.length > 0 && portfolioItems.length > 0) {
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // 移除所有按钮的 active 类
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // 为当前点击的按钮添加 active 类
+                this.classList.add('active');
+                const filterValue = this.getAttribute('data-filter');
+                // 筛选作品
+                portfolioItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+                    if (filterValue === 'all' || filterValue === category) {
+                        item.style.display = 'block';
+                        // 添加淡入动画
+                        item.style.animation = 'fadeIn 0.5s ease';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
+    // 联系表单提交处理
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // 获取表单数据
+            const formData = new FormData(this);
+            const name = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            // 简单的表单验证
+            if (!name || !email) {
+                alert('请填写姓名和邮箱');
+                return;
+            }
+            // 模拟表单提交成功
+            const submitBtn = this.querySelector('.btn-primary');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = '发送中...';
+            submitBtn.disabled = true;
+            setTimeout(() => {
+                alert('感谢您的留言！我会尽快回复您。');
+                contactForm.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+    }
+    // 平滑滚动到锚点
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    // 添加CSS动画
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .portfolio-item {
+            animation: fadeIn 0.5s ease;
+        }
+    `;
+    document.head.appendChild(style);
+    // 滚动时头部阴影效果
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('.header');
+        if (window.scrollY > 50) {
+            header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+        } else {
+            header.style.boxShadow = 'var(--shadow-sm)';
+        }
+    });
+});
+</script>
+</body>
+</html>
